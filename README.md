@@ -1,6 +1,7 @@
 # isnanlab-clipping-factory
 
-An agent skill (Claude Code and other agents that read `SKILL.md`) that turns long videos
+An agent skill for any AI coding agent that reads `SKILL.md` (Codex, Cursor, Gemini CLI,
+OpenCode, GitHub Copilot, Claude Code and others) that turns long videos
 (YouTube links, livestream recordings, podcasts, local files) into vertical 9:16 shorts with
 face-tracked framing and word-by-word animated captions.
 
@@ -17,11 +18,21 @@ Works on **Windows, macOS and Linux** (and Docker). No admin rights needed.
 npx skills add isnandev/isnanlab-clipping-factory
 ```
 
-Target Claude Code globally:
+Install globally for a specific agent (`-a` takes the agent name, for example `codex`,
+`cursor`, `gemini-cli`, `opencode`, `github-copilot`, `claude-code`):
 
 ```bash
-npx skills add isnandev/isnanlab-clipping-factory -a claude-code -g
+npx skills add isnandev/isnanlab-clipping-factory -g -a codex
 ```
+
+Agent without skill support? Clone the repo and point your agent at `SKILL.md`:
+
+```bash
+git clone https://github.com/isnandev/isnanlab-clipping-factory
+```
+
+No agent at all? Every step except choosing the moments runs from the terminal (see the
+commands below); write `clips.json` by hand after reading `transcript.txt` or `signals.txt`.
 
 Then ask your agent something like *"clip this stream into shorts: <youtube url>"*. On first
 use the skill runs its own setup:

@@ -1,6 +1,6 @@
 """Cut clips listed in <job>/clips.json and reframe them to 1080x1920.
 
-clips.json (written by Claude after reading transcript.txt):
+clips.json (written by the agent after reading transcript.txt / signals.txt):
 {
   "clips": [
     {"id": 1, "start": "03:12.4", "end": "04:01.0", "title": "Short punchy title",
