@@ -124,6 +124,8 @@ def render_remotion(clip_dir: Path, meta: dict, caps: list, a, cfg: dict) -> boo
     if a.concurrency:
         cmd.append(f"--concurrency={a.concurrency}")
     print("  $ " + " ".join(cmd), flush=True)
+    # Remotion occasionally fails a clip with "No frame found at position" (seen on Windows,
+    # not fixed by re-encoding or lower concurrency); the caller falls back to ffmpeg captions.
     return subprocess.run(cmd, cwd=ws).returncode == 0
 
 

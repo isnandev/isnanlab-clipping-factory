@@ -171,4 +171,5 @@ with `npx remotion studio src/index.ts` inside that folder.
 - Wrong person framed in a two-person podcast: use `--layout fit`, or split the clip at the speaker change.
 - yt-dlp fails on YouTube: update it (`python SKILL/scripts/cf.py setup` reinstalls the latest), and make sure Node or deno is installed (YouTube needs a JS runtime).
 - Bad Indonesian transcription: rerun transcribe with `--lang id --model large-v3-turbo`.
+- A clip says "Remotion unavailable or failed, using ffmpeg captions" with a Remotion "No frame found at position" error: a known intermittent Remotion issue on some clips. The ffmpeg result is fine to ship; tell the user that clip has the simpler caption style.
 - Captions out of sync after editing times: always rerun `cut` before `render`; `captions.json` is rebuilt by `cut`.
